@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Keeper — a point and click tale</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="titlebar">
+    <h1>The Lantern Keeper</h1>
+    <p>A tiny point &amp; click tale from the night market</p>
+    <button id="sound-toggle" type="button" title="Sound on/off">&#9834; Sound: on</button>
+  </header>
+
+  <div id="scene-wrap">
+    <div id="scene"></div>
+    <div id="hint">Click the glowing spots &mdash; talk, take, and light the Great Lantern.</div>
+  </div>
+
+  <div id="message-bar" role="status">The night market hums. Somewhere above the stalls, the Great Lantern has gone dark.</div>
+
+  <div id="dialogue" hidden>
+    <div id="dialogue-speaker">Grandma Lin</div>
+    <div id="dialogue-text"></div>
+    <button id="dialogue-close" type="button">Continue &#9656;</button>
+  </div>
+
+  <footer id="inventory-bar">
+    <span id="inventory-label">Satchel</span>
+    <div id="slot-jar" class="slot empty" title="Firefly Jar">
+      <span class="slot-icon" aria-hidden="true"></span>
+      <span class="slot-name">Firefly Jar</span>
+    </div>
+    <div id="slot-matches" class="slot empty" title="Matchbox">
+      <span class="slot-icon" aria-hidden="true"></span>
+      <span class="slot-name">Matchbox</span>
+    </div>
+    <span id="inventory-hint">Find two things: light for the lantern, and a spark to wake it.</span>
+  </footer>
+
+  <div id="win-screen" hidden>
+    <div id="win-card">
+      <div id="win-stars" aria-hidden="true">&#10022; &#10023; &#10022;</div>
+      <h2>The market glows again!</h2>
+      <p>The Great Lantern burns warm and gold. Fireflies dance, tea steams,
+         and Grandma Lin is already telling everyone it was you.</p>
+      <p class="win-sub">You did it &mdash; thank you for playing.</p>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

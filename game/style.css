@@ -1,0 +1,113 @@
+/* The Lantern Keeper — painted night-market styling. All art is inline SVG/CSS; no network assets. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #14102b; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f5e9c8;
+  display: flex; justify-content: center;
+}
+#stage { width: 1280px; max-width: 100vw; padding: 10px 14px 16px; }
+
+#titlebar { display: flex; align-items: baseline; gap: 14px; padding: 2px 4px 8px; }
+#titlebar h1 {
+  margin: 0; font-size: 30px; letter-spacing: 1px; color: #ffd97a;
+  text-shadow: 0 2px 12px rgba(255, 180, 60, .45);
+}
+#titlebar p { margin: 0; font-style: italic; color: #cdb98f; font-size: 15px; }
+#sound-toggle {
+  margin-left: auto; background: #2c2350; color: #ffe9a8; border: 1px solid #6b5a9e;
+  border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+#sound-toggle:hover { background: #3a2d68; }
+
+#scene-wrap { position: relative; border: 3px solid #6b4f2a; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,.6); background: #1b1440; }
+#scene svg { display: block; width: 100%; height: auto; }
+#hint {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  background: rgba(20, 12, 40, .72); color: #ffe9a8; font-size: 14px; font-style: italic;
+  padding: 5px 14px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+}
+
+/* Hotspots: pulsing rings that invite a click. */
+.hotspot { cursor: pointer; }
+.hotspot .ring {
+  fill: rgba(255, 215, 120, .12); stroke: #ffd97a; stroke-width: 2.5;
+  stroke-dasharray: 6 5; animation: spin 14s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 80, .9));
+}
+.hotspot .pulse {
+  fill: none; stroke: #ffe9a8; stroke-width: 2; opacity: .7;
+  animation: pulse 2.2s ease-out infinite;
+}
+.hotspot:hover .ring, .hotspot:focus .ring { fill: rgba(255, 215, 120, .30); stroke-width: 3.5; }
+.hotspot .tag {
+  font-family: Georgia, serif; font-size: 15px; font-weight: bold; fill: #2a1c05;
+  paint-order: stroke; stroke: #ffe9a8; stroke-width: 4px; stroke-linejoin: round;
+}
+.hotspot .tag-bg { fill: rgba(255, 217, 122, .92); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { opacity: .8; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.5); } }
+.hotspot .ring, .hotspot .pulse { transform-origin: center; transform-box: fill-box; }
+
+.firefly { animation: drift 5s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0, 0); opacity: .45; } to { transform: translate(10px, -14px); opacity: 1; } }
+.flame { animation: flicker 1.1s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+@keyframes flicker { from { transform: scaleY(1); opacity: .9; } to { transform: scaleY(1.12); opacity: 1; } }
+.lantern-lit-glow { animation: glowpulse 2.6s ease-in-out infinite alternate; }
+@keyframes glowpulse { from { opacity: .55; } to { opacity: .85; } }
+
+#message-bar {
+  margin-top: 10px; background: #241a44; border: 1px solid #5a4a86; border-radius: 10px;
+  padding: 10px 16px; font-size: 17px; font-style: italic; min-height: 44px; color: #f5e9c8;
+}
+#dialogue {
+  margin-top: 10px; background: linear-gradient(180deg, #3a2410, #2c1a0c);
+  border: 2px solid #d9a441; border-radius: 10px; padding: 12px 16px 12px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+#dialogue[hidden] { display: none; }
+#dialogue-speaker { color: #ffd97a; font-weight: bold; font-size: 17px; white-space: nowrap; padding-top: 2px; }
+#dialogue-text { flex: 1; font-size: 18px; line-height: 1.45; }
+#dialogue-close {
+  background: #d9a441; color: #2a1c05; border: none; border-radius: 8px; padding: 8px 14px;
+  font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer; white-space: nowrap;
+}
+#dialogue-close:hover { background: #f0bd55; }
+
+#inventory-bar {
+  margin-top: 10px; background: #1d1535; border: 1px solid #5a4a86; border-radius: 10px;
+  padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+}
+#inventory-label { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #cdb98f; }
+.slot {
+  display: flex; align-items: center; gap: 8px; min-width: 168px;
+  background: #2c2350; border: 2px dashed #6b5a9e; border-radius: 10px; padding: 7px 12px;
+}
+.slot.filled { border-style: solid; border-color: #ffd97a; background: #3a2a12;
+  box-shadow: 0 0 14px rgba(255, 200, 80, .35); }
+.slot-icon { width: 34px; height: 34px; display: inline-block; }
+.slot.empty .slot-icon { opacity: .25; filter: grayscale(1); }
+.slot-name { font-size: 16px; }
+.slot.empty .slot-name { color: #8d80b0; font-style: italic; }
+#inventory-hint { margin-left: auto; font-size: 14px; font-style: italic; color: #cdb98f; text-align: right; }
+
+#win-screen {
+  position: fixed; inset: 0; background: rgba(10, 6, 26, .72);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#win-screen[hidden] { display: none; }
+#win-card {
+  background: linear-gradient(180deg, #3a2410, #241505); border: 3px solid #ffd97a; border-radius: 16px;
+  padding: 34px 44px; text-align: center; max-width: 560px;
+  box-shadow: 0 0 60px rgba(255, 190, 70, .5);
+}
+#win-stars { color: #ffd97a; font-size: 26px; letter-spacing: 8px; }
+#win-card h2 { color: #ffd97a; font-size: 32px; margin: 10px 0 6px; }
+#win-card p { font-size: 18px; line-height: 1.5; margin: 8px 0; }
+.win-sub { font-style: italic; color: #e8d5a0; }
+#play-again {
+  margin-top: 12px; background: #ffd97a; color: #2a1c05; border: none; border-radius: 10px;
+  padding: 12px 28px; font-family: inherit; font-size: 18px; font-weight: bold; cursor: pointer;
+}
+#play-again:hover { background: #ffe6a3; }
